@@ -8,17 +8,17 @@ Interface gráfica do blog educacional do Tech Challenge FIAP — Fase 3. Fronte
 
 ## Stack
 
-| Camada | Tecnologia |
-| --- | --- |
-| Framework | Next.js 14 (App Router, Server Components, Server Actions) |
-| Linguagem | TypeScript 5 |
-| Estilização | Tailwind CSS 3 + shadcn/ui (Radix UI) |
-| Formulários & validação | React `useFormState` + Zod |
-| Autenticação | JWT em cookie httpOnly + middleware do Next |
-| HTTP | `fetch` nativo com wrapper tipado server-side |
-| Notificações | sonner |
-| Container | Dockerfile multi-stage (Node 20 alpine) + `output: standalone` |
-| CI/CD | GitHub Actions (lint + type-check + build + docker build) |
+| Camada                  | Tecnologia                                                     |
+| ----------------------- | -------------------------------------------------------------- |
+| Framework               | Next.js 14 (App Router, Server Components, Server Actions)     |
+| Linguagem               | TypeScript 5                                                   |
+| Estilização             | Tailwind CSS 3 + shadcn/ui (Radix UI)                          |
+| Formulários & validação | React `useFormState` + Zod                                     |
+| Autenticação            | JWT em cookie httpOnly + middleware do Next                    |
+| HTTP                    | `fetch` nativo com wrapper tipado server-side                  |
+| Notificações            | sonner                                                         |
+| Container               | Dockerfile multi-stage (Node 20 alpine) + `output: standalone` |
+| CI/CD                   | GitHub Actions (lint + type-check + build + docker build)      |
 
 ---
 
@@ -56,17 +56,17 @@ src/
 
 ## Requisitos atendidos (PDF)
 
-| # | Requisito | Onde fica |
-| --- | --- | --- |
-| 1 | Página principal com lista + busca | `src/app/page.tsx` + `components/posts/search-bar.tsx` |
-| 2 | Página de leitura | `src/app/posts/[id]/page.tsx` |
-| 3 | Criação de post (professores) | `src/app/posts/new/page.tsx` + `actions/posts.ts` |
-| 4 | Edição de post (professores) | `src/app/posts/[id]/edit/page.tsx` |
-| 5 | Página administrativa | `src/app/admin/page.tsx` |
-| 6 | Autenticação e autorização | `src/middleware.ts` + `lib/auth/session.ts` + `actions/auth.ts` |
-| Estilização & responsividade | Tailwind + shadcn/ui em todas as páginas | — |
-| Integração com backend | `src/lib/api/*` | — |
-| Estado | Context API substituído por Server Components + Server Actions | — |
+| #                            | Requisito                                                      | Onde fica                                                       |
+| ---------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------- |
+| 1                            | Página principal com lista + busca                             | `src/app/page.tsx` + `components/posts/search-bar.tsx`          |
+| 2                            | Página de leitura                                              | `src/app/posts/[id]/page.tsx`                                   |
+| 3                            | Criação de post (professores)                                  | `src/app/posts/new/page.tsx` + `actions/posts.ts`               |
+| 4                            | Edição de post (professores)                                   | `src/app/posts/[id]/edit/page.tsx`                              |
+| 5                            | Página administrativa                                          | `src/app/admin/page.tsx`                                        |
+| 6                            | Autenticação e autorização                                     | `src/middleware.ts` + `lib/auth/session.ts` + `actions/auth.ts` |
+| Estilização & responsividade | Tailwind + shadcn/ui em todas as páginas                       | —                                                               |
+| Integração com backend       | `src/lib/api/*`                                                | —                                                               |
+| Estado                       | Context API substituído por Server Components + Server Actions | —                                                               |
 
 > **Comentários** (opcional no PDF) ficaram fora de escopo porque a API atual não expõe rotas de comentários.
 
@@ -75,6 +75,7 @@ src/
 ## Setup local
 
 ### Pré-requisitos
+
 - Node.js 20+
 - npm 10+
 - Backend `tech-challenge-blog-api` rodando em `http://localhost:3000`
@@ -97,39 +98,43 @@ A aplicação fica em `http://localhost:3001`.
 
 ### Scripts
 
-| Comando | O que faz |
-| --- | --- |
-| `npm run dev` | Servidor de desenvolvimento (Next em `:3001`) |
-| `npm run build` | Build de produção (gera `.next/standalone`) |
-| `npm run start` | Roda o build de produção |
-| `npm run lint` | ESLint |
-| `npm run type-check` | TypeScript em modo `--noEmit` |
+| Comando              | O que faz                                     |
+| -------------------- | --------------------------------------------- |
+| `npm run dev`        | Servidor de desenvolvimento (Next em `:3001`) |
+| `npm run build`      | Build de produção (gera `.next/standalone`)   |
+| `npm run start`      | Roda o build de produção                      |
+| `npm run lint`       | ESLint                                        |
+| `npm run type-check` | TypeScript em modo `--noEmit`                 |
 
 ### Variáveis de ambiente
 
-| Nome | Obrigatória | Descrição |
-| --- | --- | --- |
-| `API_URL` | sim | URL do backend usada pelo Next no server-side. |
-| `NEXT_PUBLIC_API_URL` | sim | Mesma URL, exposta ao client (links, mensagens). |
-| `JWT_SECRET` | sim | Deve casar com o `JWT_SECRET` do backend — usado pelo middleware para validar o token. |
-| `AUTH_COOKIE_NAME` | não | Nome do cookie httpOnly (default `blog_session`). |
+| Nome                  | Obrigatória | Descrição                                                                              |
+| --------------------- | ----------- | -------------------------------------------------------------------------------------- |
+| `API_URL`             | sim         | URL do backend usada pelo Next no server-side.                                         |
+| `NEXT_PUBLIC_API_URL` | sim         | Mesma URL, exposta ao client (links, mensagens).                                       |
+| `JWT_SECRET`          | sim         | Deve casar com o `JWT_SECRET` do backend — usado pelo middleware para validar o token. |
+| `AUTH_COOKIE_NAME`    | não         | Nome do cookie httpOnly (default `blog_session`).                                      |
 
 ---
 
 ## Arquitetura
 
 ### Renderização
+
 - **Páginas públicas** (`/`, `/posts/:id`) usam React Server Components e fazem `fetch` direto no servidor com `revalidate` curto + cache tags (`posts`, `post:<id>`). Após criar/editar/excluir, as Server Actions chamam `revalidateTag("posts")` para invalidar a listagem.
 - **Páginas autenticadas** (`/admin`, `/posts/new`, `/posts/:id/edit`) são `dynamic = "force-dynamic"` para sempre refletir o estado mais recente.
 - **Interações** (login, formulários de post, exclusão) são **Server Actions**, com feedback no client via `useFormState` + `useFormStatus` + `sonner`.
 
 ### Camada de API (`src/lib/api`)
+
 Toda chamada à API ocorre **server-side** através de `http<T>()`:
+
 - Lê `API_URL` da env;
 - Anexa `Authorization: Bearer <jwt>` quando `auth: true` (token vindo do cookie httpOnly);
 - Faz parse robusto de erros (`message: string | string[]` do NestJS) e lança `ApiError` com status e payload.
 
 ### Autenticação
+
 1. Usuário envia credenciais via `loginAction` (Server Action).
 2. Backend devolve `{ access_token }`.
 3. O token é gravado em **cookie httpOnly + SameSite=Lax + Secure (em produção)** com `maxAge = 8h`.
@@ -137,6 +142,7 @@ Toda chamada à API ocorre **server-side** através de `http<T>()`:
 5. Em Server Components, `getSessionUser()` decodifica o token só para enriquecer a UI (mostrar e-mail, esconder botões).
 
 ### Por que NÃO usar Context/Redux
+
 A maior parte do estado é leitura de dados do servidor — o App Router resolve isso nativamente com RSC + cache tags. Mantemos `useTransition`/`useFormState` apenas nos pontos onde o client precisa reagir a uma ação.
 
 ---
@@ -168,6 +174,7 @@ O `docker-compose.yml` já roteia o frontend para `host.docker.internal:3000` (h
 ## CI/CD
 
 Workflow em `.github/workflows/ci.yml` executa em push/PR para `main`:
+
 1. `lint`
 2. `type-check`
 3. `build` (Next.js)
@@ -180,18 +187,22 @@ Para publicar a imagem em um registry basta adicionar credenciais e mudar `push:
 ## Guia de uso
 
 ### Aluno (público)
+
 - Acessar `/` → vê todos os posts ordenados por data.
 - Usar a busca → chama `GET /posts/search?q=<termo>` no backend.
 - Clicar em um post → leitura completa em `/posts/:id`.
 
 ### Professor
+
 - Acessar `/login`, autenticar com credenciais válidas (`role === 'PROFESSOR'`).
 - O header mostra atalhos para “Administração” e “Novo post”, além do menu de usuário no canto direito.
 - Em `/admin` é possível editar (ícone de lápis) e excluir (ícone de lixeira → confirmação).
 - A criação/edição valida no client (HTML constraints) e no server (Zod + erros mapeados por campo).
 
 ### Cadastrar um professor (uma vez)
+
 Como o backend não tem UI de cadastro embarcada no frontend, dispare manualmente:
+
 ```bash
 curl -X POST http://localhost:3000/users \
   -H "Content-Type: application/json" \
@@ -202,20 +213,3 @@ curl -X POST http://localhost:3000/users \
     "role": "PROFESSOR"
   }'
 ```
-
----
-
-## Experiências e desafios
-
-- **Mapeamento do contrato real:** o backend usa `PATCH` (não `PUT`) para atualizar, e o campo `author` é texto livre apesar de existir relacionamento `authorId` — o frontend respeita isso para evitar discrepâncias com o que está no banco.
-- **Auth com cookie httpOnly + JWT:** foi preferida em vez de localStorage para mitigar XSS, ao custo de precisar replicar o `JWT_SECRET` no middleware (Edge) — documentado no `.env.example`.
-- **Cache do Next:** uso de `next.tags` + `revalidateTag` mantém a home rápida sem precisar de SWR/React Query e ainda assim invalida ao criar/editar/excluir um post.
-- **Comentários:** ficaram fora do MVP porque a API atual não expõe rotas para tal — extensão futura natural se o backend ganhar esse recurso.
-
----
-
-## Roadmap futuro
-- Comentários (depende do backend).
-- Paginação/infinite scroll quando a base crescer.
-- Testes E2E com Playwright cobrindo login → criar → editar → excluir.
-- Dark mode com `next-themes`.
