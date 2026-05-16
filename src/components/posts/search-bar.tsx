@@ -4,9 +4,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-
 export function SearchBar({ initialQuery }: { initialQuery?: string }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -37,36 +34,39 @@ export function SearchBar({ initialQuery }: { initialQuery?: string }) {
   return (
     <form
       role="search"
-      className="relative flex w-full max-w-xl items-center gap-2"
-      onSubmit={(event) => {
-        event.preventDefault();
+      onSubmit={(e) => {
+        e.preventDefault();
         if (timer.current) clearTimeout(timer.current);
         pushQuery(value);
       }}
+      className="w-full"
     >
-      <div className="relative flex-1">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
+      <div className="mx-auto flex max-w-2xl items-center overflow-hidden rounded-2xl border border-lu-outline-variant/30 bg-lu-surface-container shadow-sm transition-shadow focus-within:border-brand/40 focus-within:shadow-md">
+        <Search className="ml-5 h-5 w-5 shrink-0 text-lu-on-surface-variant" />
+        <input
           aria-label="Buscar posts"
-          placeholder="Buscar por título ou conteúdo…"
+          placeholder="Pesquisar por tópicos, autores ou categorias…"
           value={value}
-          onChange={(event) => handleChange(event.target.value)}
-          className="pl-9 pr-9"
+          onChange={(e) => handleChange(e.target.value)}
+          className="flex-1 bg-transparent px-4 py-4 text-base text-lu-on-surface placeholder:text-lu-on-surface-variant/50 focus:outline-none"
         />
-        {value ? (
+        {value && (
           <button
             type="button"
             aria-label="Limpar busca"
             onClick={() => handleChange("")}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+            className="mr-2 rounded-full p-1.5 text-lu-on-surface-variant transition-colors hover:text-brand"
           >
             <X className="h-4 w-4" />
           </button>
-        ) : null}
+        )}
+        <button
+          type="submit"
+          className="btn-brand m-2 rounded-xl px-6 py-3 text-sm font-bold"
+        >
+          Buscar
+        </button>
       </div>
-      <Button type="submit" variant="outline">
-        Buscar
-      </Button>
     </form>
   );
 }

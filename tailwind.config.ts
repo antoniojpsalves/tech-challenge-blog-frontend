@@ -11,12 +11,11 @@ const config: Config = {
     container: {
       center: true,
       padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
+      screens: { "2xl": "1400px" },
     },
     extend: {
       colors: {
+        /* shadcn tokens */
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -50,11 +49,26 @@ const config: Config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        /* Lumina Academy brand tokens */
+        brand: "var(--brand)",
+        "lu-surface": "var(--lu-surface)",
+        "lu-surface-container": "var(--lu-surface-container)",
+        "lu-surface-container-low": "var(--lu-surface-container-low)",
+        "lu-surface-container-high": "var(--lu-surface-container-high)",
+        "lu-surface-container-lowest": "var(--lu-surface-container-lowest)",
+        "lu-surface-bright": "var(--lu-surface-bright)",
+        "lu-on-surface": "var(--lu-on-surface)",
+        "lu-on-surface-variant": "var(--lu-on-surface-variant)",
+        "lu-outline-variant": "var(--lu-outline-variant)",
+        "lu-outline": "var(--lu-outline)",
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      fontFamily: {
+        sans: ["var(--font-sans)", "Inter", "ui-sans-serif", "system-ui"],
       },
       keyframes: {
         "accordion-down": {
@@ -65,10 +79,15 @@ const config: Config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        "fade-in": {
+          from: { opacity: "0", transform: "translateY(8px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in": "fade-in 0.3s ease-out",
       },
     },
   },

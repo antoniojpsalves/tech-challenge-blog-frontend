@@ -16,7 +16,6 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
 
 interface DeletePostButtonProps {
   postId: string;
@@ -30,9 +29,12 @@ export function DeletePostButton({ postId, postTitle }: DeletePostButtonProps) {
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label={`Excluir ${postTitle}`}>
-          <Trash2 className="h-4 w-4 text-destructive" />
-        </Button>
+        <button
+          aria-label={`Excluir ${postTitle}`}
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-lu-on-surface-variant transition-colors hover:bg-lu-surface-container hover:text-destructive"
+        >
+          <Trash2 className="h-4 w-4" />
+        </button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
