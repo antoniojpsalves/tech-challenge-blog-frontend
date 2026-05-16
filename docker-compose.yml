@@ -1,0 +1,20 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tech-challenge-blog-frontend:latest
+    container_name: blog-frontend
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      # Como o backend roda em outro container (ou no host), aponte para ele aqui.
+      # Em rede docker compose com o backend chamado "api", use http://api:3000.
+      API_URL: ${API_URL:-http://host.docker.internal:3000}
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3000}
+      AUTH_COOKIE_NAME: ${AUTH_COOKIE_NAME:-blog_session}
+      JWT_SECRET: ${JWT_SECRET:-d3f4lt_s3cr3t}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
